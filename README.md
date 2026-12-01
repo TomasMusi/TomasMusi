@@ -84,6 +84,37 @@ Outside of the web I'm into **embedded systems**, desktop apps and **ML/AI** —
 
 ## Projects
 
+### MIRA
+<sub>**Hack jak Brno 2026 · healthcare** · 27–29 Nov 2026</sub>
+
+<p align="center">
+  <img src="https://tomasmusi.github.io/media/mira.webp" alt="MIRA — the MRI radiographer's companion (poster in Czech)" width="88%" />
+</p>
+
+Wrong parameters or a corrupted image are often discovered only when the radiologist reads the scan — when the patient is already home. **MIRA** is a DICOM network node between the MRI scanner and PACS that checks every **prostate MRI** series within seconds and reports problems to the radiographer **while the patient is still in the scanner**.
+
+<details>
+<summary><b>How it works</b></summary>
+<br />
+
+| # | Step | What happens |
+| :-: | :-- | :-- |
+| 1 | **Receive** | The scanner sends images over DICOM (C-STORE). MIRA keeps them in memory only and never writes them to disk. |
+| 2 | **Parameter check** | DICOM tags are checked against the institute's protocol (PI-RADS / PI-QUAL): slice thickness, resolution, FOV, TE/TR, b-values and more. |
+| 3 | **Image analysis** | Looks for 7 artefact types in the prostate region: motion, noise, spike, zipper, metal, aliasing and slab discontinuity. |
+| 4 | **Verdict** | The radiographer sees a colour status, the image with the problem marked and advice on what to do. |
+| 5 | **Send to PACS** | Clean series go to PACS automatically; faulty ones are held and can be approved manually. A PI-QUAL v2 score and a PDF report complete the exam. |
+
+**Results:** on 25 real exams from Masaryk Memorial Cancer Institute, the exam verdict is correct in 100% of cases and the series verdict in 91%; motion is caught in 84% with 9% false alarms. On 153 test exams with simulated faults, accuracy is 100%.
+
+**Privacy by design:** no neural network or LLM at runtime and the data never leaves the hospital. Results are stored without patient name or ID as FHIR R4 Observations in InterSystems IRIS for Health.
+
+</details>
+
+![Python](https://img.shields.io/badge/Python-1b1e19?style=flat-square&logo=python&logoColor=ff4f5e) ![FastAPI](https://img.shields.io/badge/FastAPI-1b1e19?style=flat-square&logo=fastapi&logoColor=ff4f5e) ![pydicom](https://img.shields.io/badge/pydicom-1b1e19?style=flat-square) ![NumPy](https://img.shields.io/badge/NumPy-1b1e19?style=flat-square&logo=numpy&logoColor=ff4f5e) ![SciPy](https://img.shields.io/badge/SciPy-1b1e19?style=flat-square&logo=scipy&logoColor=ff4f5e) ![React](https://img.shields.io/badge/React-1b1e19?style=flat-square&logo=react&logoColor=ff4f5e) ![Electron](https://img.shields.io/badge/Electron-1b1e19?style=flat-square&logo=electron&logoColor=ff4f5e) ![SQLite](https://img.shields.io/badge/SQLite-1b1e19?style=flat-square&logo=sqlite&logoColor=ff4f5e) ![FHIR R4](https://img.shields.io/badge/FHIR%20R4-1b1e19?style=flat-square)
+
+<br />
+
 ### Pill sken
 <sub>**Rakathon 2026 · AI in healthcare** · 2026</sub>
 
@@ -139,6 +170,12 @@ Our Hackathon 2025 prototype turned into a game that teaches **mathematical func
 ---
 
 ## Hackathons & competitions
+
+#### Hack jak Brno 2026
+
+A healthcare hackathon at **St. Anne's University Hospital in Brno**, 27–29 November. As team **404 Founders** we took on the MR.buddy challenge and built a working system in one weekend (→ **MIRA**).
+
+<sub>Team: Davyd Steslavskyi</sub>
 
 #### Rakathon 2026 — Finalist, Prague
 
